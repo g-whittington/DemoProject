@@ -32,8 +32,16 @@ window/stretch/aspect="expand"
 [file_customization]
 
 folder_colors={
-"res://assets/": "red",
-"res://src/": "orange"
+"res://assets/": "pink",
+"res://assets/art/": "purple",
+"res://assets/audio/": "blue",
+"res://assets/fonts/": "teal",
+"res://src/": "red",
+"res://src/components/": "orange",
+"res://src/entites/": "yellow",
+"res://src/level/": "green",
+"res://src/resources/": "teal",
+"res://src/state_machine/": "blue"
 }
 
 [input]
