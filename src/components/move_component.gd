@@ -12,3 +12,7 @@ func wants_jump() -> bool:
 
 func wants_dash() -> bool:
 	return false
+
+
+func wants_crouch() -> bool:
+	return false
