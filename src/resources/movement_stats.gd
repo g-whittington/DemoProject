@@ -7,3 +7,4 @@ extends Resource
 @export var dash_speed: float = 650.0
 @export var dash_duration: float = 0.2
 @export var jump_velocity: float = -450.0
+@export var crouch_speed: float = 150.0
