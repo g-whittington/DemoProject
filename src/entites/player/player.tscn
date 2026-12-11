@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dr46eiojweek4"]
+
+[ext_resource type="Texture2D" uid="uid://y0dy1lluo55n" path="res://icon.svg" id="1_368mb"]
+[ext_resource type="Script" uid="uid://budvwuvcrx45w" path="res://src/state_machine/movement/movement_state_machine.gd" id="2_bsjs7"]
+[ext_resource type="Script" uid="uid://cnmtr4i5145gj" path="res://src/entites/player/player_move_component.gd" id="2_k8u0h"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_368mb"]
+size = Vector2(64, 128)
+
+[node name="Player" type="CharacterBody2D" unique_id=1290241256]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1068854381]
+modulate = Color(1, 0, 0, 1)
+scale = Vector2(0.5, 1)
+texture = ExtResource("1_368mb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=779230290]
+shape = SubResource("RectangleShape2D_368mb")
+
+[node name="Components" type="Node" parent="." unique_id=1806829993]
+
+[node name="PlayerMoveComponent" type="Node" parent="Components" unique_id=1857216391]
+script = ExtResource("2_k8u0h")
+metadata/_custom_type_script = "uid://cnmtr4i5145gj"
+
+[node name="MovementStateMachine" type="Node" parent="." unique_id=1210063891 node_paths=PackedStringArray("entity", "move_component")]
+script = ExtResource("2_bsjs7")
+entity = NodePath("..")
+move_component = NodePath("../Components/PlayerMoveComponent")
+metadata/_custom_type_script = "uid://budvwuvcrx45w"
