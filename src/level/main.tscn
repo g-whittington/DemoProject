@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bmepq5vhyqdqj" path="res://src/level/main.gd" id="1_wflpd"]
 [ext_resource type="Texture2D" uid="uid://y0dy1lluo55n" path="res://icon.svg" id="2_y7lyp"]
+[ext_resource type="PackedScene" uid="uid://dr46eiojweek4" path="res://src/entites/player/player.tscn" id="3_6c8sm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y7lyp"]
 size = Vector2(20, 720)
@@ -38,3 +39,6 @@ shape = SubResource("RectangleShape2D_wflpd")
 [node name="Sprite2D" type="Sprite2D" parent="Environment/Floor" unique_id=1080867971]
 scale = Vector2(10, 0.2)
 texture = ExtResource("2_y7lyp")
+
+[node name="Player" parent="Environment/Floor" unique_id=1290241256 instance=ExtResource("3_6c8sm")]
+position = Vector2(19, -195)
