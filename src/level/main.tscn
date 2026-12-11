@@ -1,6 +1,40 @@
 [gd_scene format=3 uid="uid://ck3tylvbm4q1f"]
 
 [ext_resource type="Script" uid="uid://bmepq5vhyqdqj" path="res://src/level/main.gd" id="1_wflpd"]
+[ext_resource type="Texture2D" uid="uid://y0dy1lluo55n" path="res://icon.svg" id="2_y7lyp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y7lyp"]
+size = Vector2(20, 720)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6c8sm"]
+size = Vector2(20, 720)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wflpd"]
+size = Vector2(1280, 20)
 
 [node name="Main" type="Node2D" unique_id=1883651805]
 script = ExtResource("1_wflpd")
+
+[node name="Environment" type="Node" parent="." unique_id=1234411884]
+
+[node name="LeftWall" type="StaticBody2D" parent="Environment" unique_id=1031564858]
+position = Vector2(0, 360)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/LeftWall" unique_id=681465281]
+shape = SubResource("RectangleShape2D_y7lyp")
+
+[node name="RightWall" type="StaticBody2D" parent="Environment" unique_id=2003981799]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/RightWall" unique_id=1843654303]
+position = Vector2(1280, 360)
+shape = SubResource("RectangleShape2D_6c8sm")
+
+[node name="Floor" type="StaticBody2D" parent="Environment" unique_id=818354366]
+position = Vector2(640, 720)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Floor" unique_id=359237489]
+shape = SubResource("RectangleShape2D_wflpd")
+
+[node name="Sprite2D" type="Sprite2D" parent="Environment/Floor" unique_id=1080867971]
+scale = Vector2(10, 0.2)
+texture = ExtResource("2_y7lyp")
