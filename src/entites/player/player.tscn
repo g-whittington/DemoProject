@@ -1,21 +1,77 @@
 [gd_scene format=3 uid="uid://dr46eiojweek4"]
 
-[ext_resource type="Texture2D" uid="uid://y0dy1lluo55n" path="res://icon.svg" id="1_368mb"]
 [ext_resource type="Script" uid="uid://budvwuvcrx45w" path="res://src/state_machine/movement/movement_state_machine.gd" id="2_bsjs7"]
 [ext_resource type="Script" uid="uid://cnmtr4i5145gj" path="res://src/entites/player/player_move_component.gd" id="2_k8u0h"]
 [ext_resource type="Resource" uid="uid://w4c7347pjw8j" path="res://src/entites/player/player_stats.tres" id="4_katgi"]
 [ext_resource type="Script" uid="uid://d0dtkd6fh6ekt" path="res://src/state_machine/movement/states/idle_state.gd" id="5_qcuqa"]
 [ext_resource type="Script" uid="uid://byfha1mippj44" path="res://src/state_machine/movement/states/fall_state.gd" id="6_qcuqa"]
+[ext_resource type="Texture2D" uid="uid://orokqupk7ruf" path="res://assets/art/player/idle animation/character_idle1.png" id="6_uhpji"]
+[ext_resource type="Texture2D" uid="uid://ds8vkbwv6b6io" path="res://assets/art/player/idle animation/character_idle2.png" id="7_nvd5x"]
+[ext_resource type="Texture2D" uid="uid://bqumc4u1lqdyc" path="res://assets/art/player/punch animation/character_punch1.png" id="8_b54a2"]
+[ext_resource type="Texture2D" uid="uid://ceomcfn2pb522" path="res://assets/art/player/punch animation/character_punch2.png" id="9_wuwok"]
+[ext_resource type="Texture2D" uid="uid://cpr5w3bxbh8et" path="res://assets/art/player/punch animation/character_punch3.png" id="10_ascgr"]
+[ext_resource type="Texture2D" uid="uid://bslys2rr6imwa" path="res://assets/art/player/walk animation/character_walk1.png" id="11_lqy2q"]
+[ext_resource type="Texture2D" uid="uid://cmumctd8vm46o" path="res://assets/art/player/walk animation/character_walk2.png" id="12_xxjwe"]
+[ext_resource type="Texture2D" uid="uid://hwdwb06g63v8" path="res://assets/art/player/walk animation/character_walk3.png" id="13_fq7bx"]
+[ext_resource type="Texture2D" uid="uid://cup3gby0e34ib" path="res://assets/art/player/walk animation/character_walk4.png" id="14_skpov"]
+[ext_resource type="Texture2D" uid="uid://cse25mwt8rgpp" path="res://assets/art/player/walk animation/character_walk5.png" id="15_mvnyn"]
+[ext_resource type="Texture2D" uid="uid://dn0hlqqcfaqyh" path="res://assets/art/player/walk animation/character_walk6.png" id="16_nhx50"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_368mb"]
 size = Vector2(64, 128)
 
-[node name="Player" type="CharacterBody2D" unique_id=1290241256]
+[sub_resource type="SpriteFrames" id="SpriteFrames_iwo66"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_uhpji")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_nvd5x")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_b54a2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_wuwok")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_ascgr")
+}],
+"loop": 1,
+"name": &"punch",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_lqy2q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_xxjwe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_fq7bx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_skpov")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_mvnyn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_nhx50")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 10.0
+}]
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1068854381]
-modulate = Color(1, 0, 0, 1)
-scale = Vector2(0.5, 1)
-texture = ExtResource("1_368mb")
+[node name="Player" type="CharacterBody2D" unique_id=1290241256]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=779230290]
 shape = SubResource("RectangleShape2D_368mb")
@@ -41,3 +97,11 @@ metadata/_custom_type_script = "uid://d0dtkd6fh6ekt"
 [node name="Fall" type="Node" parent="MovementStateMachine" unique_id=1685475230]
 script = ExtResource("6_qcuqa")
 metadata/_custom_type_script = "uid://byfha1mippj44"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=648371146]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_iwo66")
+animation = &"walk"
+autoplay = "idle"
+frame = 1
+frame_progress = 0.8282288
