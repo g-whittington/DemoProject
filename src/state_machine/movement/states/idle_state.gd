@@ -8,8 +8,6 @@ func enter(_previous_state: State) -> void:
 
 func physics_update(delta: float) -> void:
 	entity.velocity.y += get_gravity() * delta
-
-	@warning_ignore("return_value_discarded")
 	entity.move_and_slide()
 
 	if not entity.is_on_floor():

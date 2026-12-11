@@ -1,11 +1,14 @@
 [gd_scene format=3 uid="uid://dr46eiojweek4"]
 
+[ext_resource type="Script" uid="uid://pkb6hud283h2" path="res://src/entites/player/player.gd" id="1_wuwok"]
 [ext_resource type="Script" uid="uid://budvwuvcrx45w" path="res://src/state_machine/movement/movement_state_machine.gd" id="2_bsjs7"]
 [ext_resource type="Script" uid="uid://cnmtr4i5145gj" path="res://src/entites/player/player_move_component.gd" id="2_k8u0h"]
 [ext_resource type="Resource" uid="uid://w4c7347pjw8j" path="res://src/entites/player/player_stats.tres" id="4_katgi"]
 [ext_resource type="Script" uid="uid://d0dtkd6fh6ekt" path="res://src/state_machine/movement/states/idle_state.gd" id="5_qcuqa"]
+[ext_resource type="Script" uid="uid://ckahsvx3pgsjv" path="res://src/state_machine/movement/states/walk_state.gd" id="6_nvd5x"]
 [ext_resource type="Script" uid="uid://byfha1mippj44" path="res://src/state_machine/movement/states/fall_state.gd" id="6_qcuqa"]
 [ext_resource type="Texture2D" uid="uid://orokqupk7ruf" path="res://assets/art/player/idle animation/character_idle1.png" id="6_uhpji"]
+[ext_resource type="Script" uid="uid://cotddilum1kwi" path="res://src/state_machine/movement/states/jump_state.gd" id="7_b54a2"]
 [ext_resource type="Texture2D" uid="uid://ds8vkbwv6b6io" path="res://assets/art/player/idle animation/character_idle2.png" id="7_nvd5x"]
 [ext_resource type="Texture2D" uid="uid://bqumc4u1lqdyc" path="res://assets/art/player/punch animation/character_punch1.png" id="8_b54a2"]
 [ext_resource type="Texture2D" uid="uid://ceomcfn2pb522" path="res://assets/art/player/punch animation/character_punch2.png" id="9_wuwok"]
@@ -72,6 +75,7 @@ animations = [{
 }]
 
 [node name="Player" type="CharacterBody2D" unique_id=1290241256]
+script = ExtResource("1_wuwok")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=779230290]
 shape = SubResource("RectangleShape2D_368mb")
@@ -98,10 +102,17 @@ metadata/_custom_type_script = "uid://d0dtkd6fh6ekt"
 script = ExtResource("6_qcuqa")
 metadata/_custom_type_script = "uid://byfha1mippj44"
 
+[node name="Walk" type="Node" parent="MovementStateMachine" unique_id=1364080825]
+script = ExtResource("6_nvd5x")
+metadata/_custom_type_script = "uid://ckahsvx3pgsjv"
+
+[node name="Jump" type="Node" parent="MovementStateMachine" unique_id=2012529803]
+script = ExtResource("7_b54a2")
+metadata/_custom_type_script = "uid://cotddilum1kwi"
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=648371146]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_iwo66")
 animation = &"walk"
 autoplay = "idle"
-frame = 1
-frame_progress = 0.8282288
+frame_progress = 0.7247465
